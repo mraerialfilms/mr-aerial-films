@@ -99,7 +99,17 @@ function getQuoteMessage(){
   const d=document.getElementById('data').value.trim();
   const l=document.getElementById('local').value.trim();
   const x=document.getElementById('detalhes').value.trim();
-  const msg='Olá, Miguel Richard! Gostaria de solicitar um orçamento para a MR Aerial Films.\\n\\nMeu nome: '+n+'\\nData: '+(d||'A combinar')+'\\nServiço/evento: '+t+'\\nLocal: '+l+'\\nDetalhes: '+(x||'Não informado')+'\\n\\nGostaria de receber informações sobre valores e disponibilidade. Aguardo retorno!';
+  const msg=[
+    'Olá, Miguel Richard! Gostaria de solicitar um orçamento para a MR Aerial Films.',
+    '',
+    'Nome: '+n,
+    'Data: '+(d||'A combinar'),
+    'Serviço/evento: '+t,
+    'Local: '+l,
+    'Detalhes: '+(x||'Não informado'),
+    '',
+    'Gostaria de receber informações sobre valores e disponibilidade. Aguardo retorno!'
+  ].join('\\n');
   return {n,t,d,l,x,msg};
 }
 document.getElementById('prepareWhatsApp').addEventListener('click',()=>{
@@ -110,7 +120,13 @@ document.getElementById('prepareWhatsApp').addEventListener('click',()=>{
 document.getElementById('prepareInstagram').addEventListener('click',()=>{
   if(!quoteForm.reportValidity()) return;
   const data=getQuoteMessage();
-  document.getElementById('quoteSummary').textContent='Nome: '+data.n+'\\nData: '+(data.d||'A combinar')+'\\nServiço/evento: '+data.t+'\\nLocal: '+data.l+'\\nDetalhes: '+(data.x||'Não informado');
+  document.getElementById('quoteSummary').textContent=[
+    'Nome: '+data.n,
+    'Data: '+(data.d||'A combinar'),
+    'Serviço/evento: '+data.t,
+    'Local: '+data.l,
+    'Detalhes: '+(data.x||'Não informado')
+  ].join('\\n');
   directMessage.value=data.msg;
   quoteForm.hidden=true;
   quoteForm.style.display='none';
