@@ -109,7 +109,7 @@ function getQuoteMessage(){
     'Detalhes: '+(x||'Não informado'),
     '',
     'Gostaria de receber informações sobre valores e disponibilidade. Aguardo retorno!'
-  ].join('\\n');
+  ].join('\n');
   return {n,t,d,l,x,msg};
 }
 document.getElementById('prepareWhatsApp').addEventListener('click',()=>{
@@ -126,7 +126,7 @@ document.getElementById('prepareInstagram').addEventListener('click',()=>{
     'Serviço/evento: '+data.t,
     'Local: '+data.l,
     'Detalhes: '+(data.x||'Não informado')
-  ].join('\\n');
+  ].join('\n');
   directMessage.value=data.msg;
   quoteForm.hidden=true;
   quoteForm.style.display='none';
