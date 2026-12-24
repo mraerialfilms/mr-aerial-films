@@ -17,6 +17,11 @@
     section{padding:105px 0}.section-head{max-width:650px;margin-bottom:44px}.kicker{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:3px}.section-head h2{font:500 clamp(34px,5vw,52px)/1.12 'Playfair Display',serif;margin:14px 0}.section-head p{color:var(--muted);line-height:1.8}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.about-image{min-height:430px;background:linear-gradient(0deg,rgba(0,0,0,.15),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85') center/cover;border:1px solid var(--line)}.about-copy p{color:var(--muted);line-height:1.9}.services{background:#0e0e0e}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service{padding:30px;border:1px solid var(--line);background:linear-gradient(145deg,#151515,#0d0d0d);min-height:220px}.service .num{color:var(--gold);font-size:12px;letter-spacing:2px}.service h3{font:500 25px 'Playfair Display',serif;margin:25px 0 12px}.service p{color:var(--muted);font-size:14px;line-height:1.7}
     .portfolio{background:var(--bg)}.portfolio-panel{padding:55px;background:linear-gradient(100deg,rgba(0,0,0,.9),rgba(0,0,0,.56)),url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85') center/cover;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:30px}.portfolio-panel h3{font:500 36px 'Playfair Display',serif;margin:12px 0}.portfolio-panel p{color:#c7c1b6;max-width:530px;line-height:1.7}.contact{background:#101010}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}.contact-copy p{color:var(--muted);line-height:1.8}.contact-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.quote{border:1px solid var(--line);padding:30px;background:#0b0b0b}.quote label{display:block;color:var(--gold2);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin:16px 0 8px}.quote input,.quote textarea,.quote select{width:100%;padding:13px;background:#151515;border:1px solid #333;color:white;font:14px 'DM Sans';border-radius:0}.quote textarea{min-height:100px;resize:vertical}.quote button{margin-top:20px;width:100%;cursor:pointer}
     footer{border-top:1px solid rgba(255,255,255,.08);padding:30px 0;color:#8e897f;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.gold{color:var(--gold2)}
+    /* Abertura cinematográfica da marca */
+    .intro-screen{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;transition:opacity .9s ease,visibility .9s ease}
+    .intro-screen img{display:block;width:min(100%,1100px);max-height:100vh;object-fit:contain;opacity:0;transform:scale(.94);animation:introLogo 1.5s cubic-bezier(.2,.7,.2,1) .15s forwards}
+    .intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+    @keyframes introLogo{to{opacity:1;transform:scale(1)}}
     /* Animações suaves */
     @keyframes heroReveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
     .hero-content{animation:heroReveal 1s ease both}
@@ -29,6 +34,9 @@
   </style>
 </head>
 <body>
+<div class="intro-screen" id="introScreen" aria-label="MR Aerial Films">
+  <img src="Imagem%20do%20ChatGPT%2023%20de%20dez.%20de%202026,%2022_36_22.webp" alt="MR Aerial Films — Produções cinematográficas aéreas">
+</div>
 <header><div class="wrap nav"><a class="brand" href="#inicio">MR <span>AERIAL FILMS</span></a><button class="menu" id="menu" aria-label="Abrir menu">MENU</button><nav id="nav"><a href="#inicio">INÍCIO</a><a href="#sobre">SOBRE</a><a href="#servicos">SERVIÇOS</a><a href="#portfolio">PORTFÓLIO</a><a href="#contato">CONTATO</a></nav></div></header>
 <main>
 <section class="hero" id="inicio"><div class="wrap"><div class="hero-content"><div class="eyebrow">Fotografia • Vídeo • Imagens aéreas</div><h1>Imagens que<br><em>contam histórias.</em></h1><p>Perspectivas únicas, momentos reais e produções audiovisuais feitas para transformar experiências em lembranças.</p><div class="actions"><a class="btn primary" href="https://banlek.com/MR_AERIAL_FILMS" target="_blank" rel="noopener">Ver fotos e vídeos</a><a class="btn ghost" href="#contato">Solicitar orçamento</a></div></div></div></section>
@@ -41,6 +49,12 @@
 <footer><div class="wrap footer-inner"><span>© <span id="year"></span> <span class="gold">MR AERIAL FILMS</span>. Todos os direitos reservados.</span><span>Fotografia • Filmagem aérea • Eventos</span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+const introScreen=document.getElementById('introScreen');
+if(introScreen){
+  const closeIntro=()=>{introScreen.classList.add('hide');window.setTimeout(()=>introScreen.remove(),950);};
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){closeIntro();}
+  else{window.setTimeout(closeIntro,2600);}
+}
 const revealItems=document.querySelectorAll('section:not(.hero) .wrap, .service, .portfolio-panel, .quote');
 revealItems.forEach(el=>el.classList.add('reveal'));
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12});revealItems.forEach(el=>observer.observe(el));}else{revealItems.forEach(el=>el.classList.add('visible'));}
