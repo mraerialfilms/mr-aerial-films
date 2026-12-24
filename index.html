@@ -52,8 +52,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const introScreen=document.getElementById('introScreen');
 if(introScreen){
   const closeIntro=()=>{introScreen.classList.add('hide');window.setTimeout(()=>introScreen.remove(),950);};
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){closeIntro();}
-  else{window.setTimeout(closeIntro,2600);}
+  window.setTimeout(closeIntro,3200);
 }
 const revealItems=document.querySelectorAll('section:not(.hero) .wrap, .service, .portfolio-panel, .quote');
 revealItems.forEach(el=>el.classList.add('reveal'));
