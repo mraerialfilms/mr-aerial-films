@@ -22,6 +22,10 @@
     .intro-screen img{display:block;width:min(100%,1100px);max-height:100vh;object-fit:contain;opacity:0;transform:scale(.94);animation:introLogo 1.5s cubic-bezier(.2,.7,.2,1) .15s forwards}
     .intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
     @keyframes introLogo{to{opacity:1;transform:scale(1)}}
+    /* Texto revelado letra por letra ao entrar na tela */
+    .text-reveal .reveal-word{display:inline-block;white-space:nowrap}
+    .text-reveal .reveal-char{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(5px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1),filter .55s ease;transition-delay:var(--char-delay,0ms)}
+    .text-reveal.text-visible .reveal-char{opacity:1;transform:translateY(0);filter:blur(0)}
     /* Animações suaves */
     @keyframes heroReveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
     .hero-content{animation:heroReveal 1s ease both}
@@ -54,6 +58,46 @@ if(introScreen){
   const closeIntro=()=>{introScreen.classList.add('hide');window.setTimeout(()=>introScreen.remove(),950);};
   window.setTimeout(closeIntro,3200);
 }
+// Prepara títulos para revelar cada letra quando entram na área visível
+const animatedHeadings=document.querySelectorAll('section h2, section h3, .portfolio-panel h3');
+animatedHeadings.forEach(heading=>{
+  if(heading.dataset.textReveal==='ready') return;
+  heading.dataset.textReveal='ready';
+  const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  let charIndex=0;
+  nodes.forEach(node=>{
+    const parts=node.textContent.match(/\\s+|\\S+/g)||[];
+    const fragment=document.createDocumentFragment();
+    parts.forEach(part=>{
+      if(/^\\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
+      const word=document.createElement('span');
+      word.className='reveal-word';
+      Array.from(part).forEach(char=>{
+        const letter=document.createElement('span');
+        letter.className='reveal-char';
+        letter.textContent=char;
+        letter.style.setProperty('--char-delay',(charIndex*24)+'ms');
+        charIndex++;
+        word.appendChild(letter);
+      });
+      fragment.appendChild(word);
+    });
+    node.parentNode.replaceChild(fragment,node);
+  });
+  heading.classList.add('text-reveal');
+});
+const textObserver=('IntersectionObserver' in window)?new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('text-visible');
+      textObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.35}):null;
+if(textObserver) animatedHeadings.forEach(el=>textObserver.observe(el));
+else animatedHeadings.forEach(el=>el.classList.add('text-visible'));
 const revealItems=document.querySelectorAll('section:not(.hero) .wrap, .service, .portfolio-panel, .quote');
 revealItems.forEach(el=>el.classList.add('reveal'));
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12});revealItems.forEach(el=>observer.observe(el));}else{revealItems.forEach(el=>el.classList.add('visible'));}
